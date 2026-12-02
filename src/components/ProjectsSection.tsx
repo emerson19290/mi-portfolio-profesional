@@ -6,8 +6,7 @@ import {
   Github,
   ExternalLink,
   FileText,
-  ChevronRight,
-  Filter
+  ChevronRight
 } from 'lucide-react';
 import { ProjectDetailModal } from './ProjectDetailModal';
 
@@ -215,6 +214,76 @@ const getTechBadgeDetails = (tech: string) => {
     };
   }
 
+  // HTML5
+  if (lower.includes('html')) {
+    return {
+      bg: 'bg-[#FFF3ED]',
+      text: 'text-[#C2410C]',
+      border: 'border-[#FED7AA]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#E34F26] text-white text-[8px] font-bold leading-none shrink-0">
+          5
+        </span>
+      )
+    };
+  }
+
+  // CSS3
+  if (lower.includes('css')) {
+    return {
+      bg: 'bg-[#EFF6FF]',
+      text: 'text-[#1D4ED8]',
+      border: 'border-[#BFDBFE]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#1572B6] text-white text-[8px] font-bold leading-none shrink-0">
+          3
+        </span>
+      )
+    };
+  }
+
+  // XML
+  if (lower.includes('xml')) {
+    return {
+      bg: 'bg-[#ECFDF5]',
+      text: 'text-[#047857]',
+      border: 'border-[#A7F3D0]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-4 h-3.5 rounded bg-[#059669] text-white text-[7px] font-mono font-bold leading-none shrink-0">
+          &lt;/&gt;
+        </span>
+      )
+    };
+  }
+
+  // Flexbox
+  if (lower.includes('flexbox')) {
+    return {
+      bg: 'bg-[#F5F3FF]',
+      text: 'text-[#6D28D9]',
+      border: 'border-[#DDD6FE]',
+      icon: (
+        <svg className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm11 0a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V5zm0 11a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3z"/>
+        </svg>
+      )
+    };
+  }
+
+  // Apache
+  if (lower.includes('apache')) {
+    return {
+      bg: 'bg-[#FFF1F2]',
+      text: 'text-[#BE123C]',
+      border: 'border-[#FECDD3]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#D22128] text-white text-[7px] font-bold leading-none shrink-0">
+          AP
+        </span>
+      )
+    };
+  }
+
   // Default / Fallback
   return {
     bg: 'bg-[#F3F4F6]',
@@ -316,26 +385,13 @@ const TechAbstractBanner: React.FC<{ index: number }> = ({ index }) => {
 };
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [viewMode, setViewMode] = useState<'gallery' | 'table'>('gallery');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-
-  const categories = [
-    { id: 'ALL', label: 'Todos' },
-    { id: 'DWES', label: 'Servidor (DWES)' },
-    { id: 'DWEC', label: 'Cliente (DWEC)' },
-    { id: 'DIW', label: 'Diseño (DIW)' },
-    { id: 'PROYECTO_FINAL', label: 'Despliegue / Final' },
-  ];
-
-  const filteredProjects = selectedCategory === 'ALL'
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
 
   return (
     <section id="proyectos" className="mb-12 scroll-mt-16">
       {/* Section Title & View Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-lg font-bold text-[#37352F] tracking-tight">
@@ -374,35 +430,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         </div>
       </div>
 
-      {/* Category Filter Chips */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-5 text-xs">
-        <Filter className="w-3.5 h-3.5 text-[#787774] shrink-0 mr-1" />
-        {categories.map(cat => {
-          const count = cat.id === 'ALL'
-            ? projects.length
-            : projects.filter(p => p.category === cat.id).length;
-          const isActive = selectedCategory === cat.id;
-
-          return (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-2.5 py-1 rounded text-xs transition-colors whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? 'bg-[#37352F] text-white font-medium'
-                  : 'bg-[#F7F6F3] text-[#787774] hover:text-[#37352F] hover:bg-[#EAEAEA]'
-              }`}
-            >
-              {cat.label} ({count})
-            </button>
-          );
-        })}
-      </div>
-
       {/* GALLERY VIEW - Complete Redesign matching reference mockup */}
       {viewMode === 'gallery' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <div
               key={project.id}
               className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.13)] transition-all duration-300 flex flex-col justify-between overflow-hidden"
@@ -433,15 +464,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   </div>
 
                   {/* 3. Contenido y Jerarquía */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight group-hover:text-[#1D4ED8] transition-colors mb-1 line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight group-hover:text-[#1D4ED8] transition-colors mb-2.5">
                     {project.title}
                   </h3>
 
-                  <p className="text-xs text-[#6B7280] font-normal mb-3 line-clamp-1">
-                    {project.subtitle}
-                  </p>
-
-                  <p className="text-xs text-[#374151] leading-relaxed line-clamp-3 mb-4">
+                  <p className="text-xs text-[#374151] leading-relaxed mb-4">
                     {project.description}
                   </p>
 
@@ -502,13 +529,25 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   </div>
 
                   {/* Right: Ver detalles > link */}
-                  <button
-                    onClick={() => setActiveProject(project)}
-                    className="flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:text-[#1E40AF] transition-colors group/btn cursor-pointer py-1 px-1"
-                  >
-                    <span>Ver detalles</span>
-                    <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
-                  </button>
+                  {project.detailsUrl ? (
+                    <a
+                      href={project.detailsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:text-[#1E40AF] transition-colors group/btn py-1 px-1"
+                    >
+                      <span>Ver detalles</span>
+                      <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => setActiveProject(project)}
+                      className="flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:text-[#1E40AF] transition-colors group/btn cursor-pointer py-1 px-1"
+                    >
+                      <span>Ver detalles</span>
+                      <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -531,18 +570,26 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E9E9E7] text-[#37352F]">
-              {filteredProjects.map(project => (
+              {projects.map(project => (
                 <tr key={project.id} className="hover:bg-[#FBFBFA] transition-colors">
                   <td className="py-2.5 px-3.5 font-medium max-w-xs">
-                    <button
-                      onClick={() => setActiveProject(project)}
-                      className="text-left hover:text-[#2383E2] hover:underline cursor-pointer font-semibold block truncate"
-                    >
-                      {project.title}
-                    </button>
-                    <span className="text-[11px] text-[#787774] block truncate">
-                      {project.subtitle}
-                    </span>
+                    {project.detailsUrl ? (
+                      <a
+                        href={project.detailsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-left hover:text-[#2383E2] hover:underline font-semibold block truncate"
+                      >
+                        {project.title}
+                      </a>
+                    ) : (
+                      <button
+                        onClick={() => setActiveProject(project)}
+                        className="text-left hover:text-[#2383E2] hover:underline cursor-pointer font-semibold block truncate"
+                      >
+                        {project.title}
+                      </button>
+                    )}
                   </td>
                   <td className="py-2.5 px-3.5 text-[#5A5852] whitespace-nowrap">
                     {project.moduleName}
@@ -594,12 +641,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     </div>
                   </td>
                   <td className="py-2.5 px-3.5 text-right whitespace-nowrap">
-                    <button
-                      onClick={() => setActiveProject(project)}
-                      className="text-[#2383E2] hover:underline text-xs cursor-pointer"
-                    >
-                      Detalles
-                    </button>
+                    {project.detailsUrl ? (
+                      <a
+                        href={project.detailsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#2383E2] hover:underline text-xs"
+                      >
+                        Detalles
+                      </a>
+                    ) : (
+                      <button
+                        onClick={() => setActiveProject(project)}
+                        className="text-[#2383E2] hover:underline text-xs cursor-pointer"
+                      >
+                        Detalles
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

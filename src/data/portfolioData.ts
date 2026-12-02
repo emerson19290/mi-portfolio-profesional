@@ -20,6 +20,7 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   docsUrl?: string;
+  detailsUrl?: string;
   date: string;
   status: 'Completado' | 'En desarrollo' | 'Entregado';
   grade?: string;
@@ -99,21 +100,21 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: "proj-1",
-      title: "Plataforma de Gestión y Catálogo E-Commerce",
-      subtitle: "Arquitectura Modelo-Vista-Controlador en PHP con persistencia MySQL",
-      category: "DWES",
-      moduleName: "Desarrollo Web en Entorno Servidor",
-      description: "Aplicación web completa desarrollada desde cero implementando el patrón MVC en PHP puro sin frameworks. Cuenta con autenticación por roles (administrador y cliente), cifrado de contraseñas con password_hash, carrito de compras persistente en sesión y panel CRUD para gestión de inventario.",
+      title: "Recetario Lab – Plataforma Web de Recetas y Gastronomía",
+      subtitle: "Aplicación web interactiva de recetas gastronómicas",
+      category: "GENERAL",
+      moduleName: "Lenguaje de marcas",
+      description: "Desarrollo de una aplicación web orientada a la consulta, organización y publicación de recetas gastronómicas. Cuenta con navegación por categorías, secciones de estilos de vida, blog de noticias culinarias y un formulario interactivo para compartir recetas, incluyendo ingredientes, preparación, alérgenos y nivel de dificultad.",
       detailedPoints: [
-        "Diseño relacional de base de datos con tablas de usuarios, productos, categorías y pedidos con claves foráneas e integridad referencial.",
-        "Prevención de inyecciones SQL mediante consultas preparadas PDO (PHP Data Objects).",
-        "Generación automática de facturas en PDF para pedidos confirmados.",
-        "Panel de administración protegido con control estricto de sesiones y tokens CSRF."
+        "Navegación por categorías culinarias, secciones de estilos de vida y blog de noticias gastronómicas.",
+        "Formulario interactivo para compartir recetas con ingredientes, preparación, alérgenos y nivel de dificultad.",
+        "Maquetación responsiva mediante HTML5, CSS3, Flexbox y estructuración de datos con XML.",
+        "Integración con base de datos MySQL y despliegue en servidor Apache."
       ],
-      technologies: ["PHP 8", "MySQL", "PDO", "CSS3 / Flexbox", "Apache"],
-      githubUrl: "https://github.com/emerson19290/tienda-mvc-php",
+      technologies: ["HTML5", "CSS3", "JavaScript", "MySQL", "XML", "Flexbox", "Apache"],
+      githubUrl: "https://github.com/emerson19290/recetario-lab.git",
       demoUrl: "https://ejemplo-tienda-demo.vercel.app",
-      docsUrl: "https://drive.google.com/ejemplo-memoria-tienda",
+      detailsUrl: "https://gmqualitytechnologysl365-my.sharepoint.com/:b:/g/personal/emerson_geovani_digitechfp_com/IQDmqWXwPEAfQrGmIw-qQQdjAVYZHe_kyJffKoZTrduAYAA?e=vbvECj",
       date: "Noviembre 2025",
       status: "Completado",
       grade: "9.5 / 10",
