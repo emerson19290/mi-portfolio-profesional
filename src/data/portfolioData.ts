@@ -217,46 +217,6 @@ export const portfolioData: PortfolioData = {
       externalUrl: "https://drive.google.com/ejemplo-tu-cv-daw.pdf",
       lastUpdated: "Febrero 2026",
       isDemo: false
-    },
-    {
-      id: "doc-2",
-      title: "Memoria Técnica: Tienda E-Commerce en PHP MVC",
-      category: "Memorias de Prácticas",
-      description: "Memoria completa de 24 páginas con especificación de requisitos, arquitectura de carpetas, diagrama de flujo, justificación de seguridad y casos de prueba.",
-      fileType: "Drive",
-      externalUrl: "https://drive.google.com/ejemplo-memoria-tienda-mvc",
-      lastUpdated: "Noviembre 2025",
-      isDemo: false
-    },
-    {
-      id: "doc-3",
-      title: "Diagrama Entidad-Relación y Script DDL/DML de BBDD",
-      category: "Bases de Datos & SQL",
-      description: "Modelo conceptual y lógico de base de datos relacional en Chen y Crow's Foot, normalización hasta 3FN y script SQL con triggers e índices optimizados.",
-      fileType: "GitHub",
-      externalUrl: "https://github.com/emerson19290/bbdd-practica-sql",
-      lastUpdated: "Enero 2026",
-      isDemo: false
-    },
-    {
-      id: "doc-4",
-      title: "Guía de Despliegue en Servidor VPS y Docker",
-      category: "Despliegue & Servidores",
-      description: "Manual paso a paso para administradores de sistemas con instalación de Docker, configuración de cortafuegos UFW, certificados SSL gratuitos con Certbot y proxy inverso.",
-      fileType: "Notion",
-      externalUrl: "https://notion.so/ejemplo-guia-despliegue-vps",
-      lastUpdated: "Diciembre 2025",
-      isDemo: false
-    },
-    {
-      id: "doc-5",
-      title: "Certificado de Curso: Git y GitHub para Equipos",
-      category: "Currículum & Certificados",
-      description: "Acreditación complementaria de 30 horas sobre flujos de trabajo GitFlow, resolución de conflictos, pull requests y GitHub Actions.",
-      fileType: "PDF",
-      externalUrl: "https://drive.google.com/ejemplo-certificado-git.pdf",
-      lastUpdated: "Septiembre 2025",
-      isDemo: false
     }
   ],
   technologies: [

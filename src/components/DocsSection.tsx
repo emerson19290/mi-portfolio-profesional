@@ -1,15 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { AcademicDoc } from '../data/portfolioData';
-import {
-  FileText,
-  ExternalLink,
-  FolderOpen,
-  Bookmark,
-  Share2,
-  HardDrive,
-  CheckCircle2,
-  HelpCircle
-} from 'lucide-react';
+import { FileText, ExternalLink } from 'lucide-react';
 
 interface DocsSectionProps {
   documents: AcademicDoc[];
@@ -17,19 +8,6 @@ interface DocsSectionProps {
 }
 
 export const DocsSection: React.FC<DocsSectionProps> = ({ documents }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-
-  const categories = [
-    { id: 'ALL', label: 'Todos' },
-    { id: 'Memorias de Prácticas', label: 'Memorias Técnicas' },
-    { id: 'Bases de Datos & SQL', label: 'Bases de Datos' },
-    { id: 'Despliegue & Servidores', label: 'Despliegue' },
-    { id: 'Currículum & Certificados', label: 'CV & Certificados' },
-  ];
-
-  const filteredDocs = selectedCategory === 'ALL'
-    ? documents
-    : documents.filter(d => d.category === selectedCategory);
 
   const getFileBadge = (type: string) => {
     switch (type) {
@@ -48,37 +26,17 @@ export const DocsSection: React.FC<DocsSectionProps> = ({ documents }) => {
 
   return (
     <section id="documentos" className="mb-12 scroll-mt-16">
-      <div className="mb-3">
+      <div className="mb-4">
         <div className="flex items-center gap-2">
           <h2 className="text-lg font-bold text-[#37352F] tracking-tight">
             Documentación y archivos
           </h2>
         </div>
-        <p className="text-xs text-[#787774] mt-0.5">
-          Archivos externos enlazados a Google Drive, GitHub y repositorios oficiales del centro.
-        </p>
-      </div>
-
-      {/* Categories Filter */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 text-xs">
-        {categories.map(cat => (
-          <button
-            key={cat.id}
-            onClick={() => setSelectedCategory(cat.id)}
-            className={`px-2.5 py-1 rounded text-xs transition-colors whitespace-nowrap cursor-pointer ${
-              selectedCategory === cat.id
-                ? 'bg-[#37352F] text-white font-medium'
-                : 'bg-[#F7F6F3] text-[#787774] hover:text-[#37352F] hover:bg-[#EAEAEA]'
-            }`}
-          >
-            {cat.label}
-          </button>
-        ))}
       </div>
 
       {/* Notion Files List */}
       <div className="border border-[#E9E9E7] rounded-lg divide-y divide-[#E9E9E7] bg-white overflow-hidden">
-        {filteredDocs.map(doc => (
+        {documents.map(doc => (
           <div
             key={doc.id}
             className="p-3.5 sm:p-4 hover:bg-[#FBFBFA] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -124,14 +82,6 @@ export const DocsSection: React.FC<DocsSectionProps> = ({ documents }) => {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Notion Note for external cloud hosting */}
-      <div className="mt-3 p-3 bg-[#FBFBFA] border border-[#E9E9E7] rounded-md flex items-start gap-2.5 text-xs text-[#787774]">
-        <HelpCircle className="w-4 h-4 text-[#787774] shrink-0 mt-0.5" />
-        <p>
-          <strong className="text-[#37352F]">Cómo enlazar tus archivos reales:</strong> No necesitas subir PDFs pesados al código. Puedes subir tus memorias a <span className="font-medium text-[#37352F]">Google Drive</span> (asegurándote de poner el enlace como <em>"Cualquiera con el enlace puede ver"</em>), o a un repositorio en <span className="font-medium text-[#37352F]">GitHub</span> o página pública de <span className="font-medium text-[#37352F]">Notion</span>.
-        </p>
       </div>
     </section>
   );
