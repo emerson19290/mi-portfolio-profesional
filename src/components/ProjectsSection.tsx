@@ -144,6 +144,34 @@ const getTechBadgeDetails = (tech: string) => {
     };
   }
 
+  // JavaScript (must precede generic 'java' check)
+  if (lower.includes('javascript') || lower.includes('es6')) {
+    return {
+      bg: 'bg-[#FEFCE8]',
+      text: 'text-[#854D0E]',
+      border: 'border-[#FEF08A]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#F7DF1E] text-black text-[8px] font-bold leading-none shrink-0">
+          JS
+        </span>
+      )
+    };
+  }
+
+  // JavaFX (must precede generic 'java' check)
+  if (lower.includes('javafx')) {
+    return {
+      bg: 'bg-[#EEF2FF]',
+      text: 'text-[#3730A3]',
+      border: 'border-[#C7D2FE]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#4F46E5] text-white text-[7px] font-bold leading-none shrink-0">
+          FX
+        </span>
+      )
+    };
+  }
+
   // Java
   if (lower.includes('java')) {
     return {
@@ -186,19 +214,7 @@ const getTechBadgeDetails = (tech: string) => {
     };
   }
 
-  // JavaScript
-  if (lower.includes('javascript') || lower.includes('es6')) {
-    return {
-      bg: 'bg-[#FEFCE8]',
-      text: 'text-[#854D0E]',
-      border: 'border-[#FEF08A]',
-      icon: (
-        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#F7DF1E] text-black text-[8px] font-bold leading-none shrink-0">
-          JS
-        </span>
-      )
-    };
-  }
+  // (JavaScript handled before Java)
 
   // Tailwind
   if (lower.includes('tailwind')) {
@@ -279,6 +295,48 @@ const getTechBadgeDetails = (tech: string) => {
       icon: (
         <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#D22128] text-white text-[7px] font-bold leading-none shrink-0">
           AP
+        </span>
+      )
+    };
+  }
+
+  // TXT
+  if (lower === 'txt' || lower.includes('.txt')) {
+    return {
+      bg: 'bg-[#F8FAFC]',
+      text: 'text-[#334155]',
+      border: 'border-[#CBD5E1]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-4 h-3.5 rounded bg-[#475569] text-white text-[6.5px] font-mono font-bold leading-none shrink-0">
+          TXT
+        </span>
+      )
+    };
+  }
+
+  // NetBeans
+  if (lower.includes('netbeans')) {
+    return {
+      bg: 'bg-[#F0FDF4]',
+      text: 'text-[#166534]',
+      border: 'border-[#BBF7D0]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#1B6AC6] text-white text-[7px] font-bold leading-none shrink-0">
+          NB
+        </span>
+      )
+    };
+  }
+
+  // Markdown
+  if (lower.includes('markdown')) {
+    return {
+      bg: 'bg-[#F3F4F6]',
+      text: 'text-[#1F2937]',
+      border: 'border-[#D1D5DB]',
+      icon: (
+        <span className="inline-flex items-center justify-center w-4 h-3.5 rounded bg-[#111827] text-white text-[7px] font-mono font-bold leading-none shrink-0">
+          MD
         </span>
       )
     };
