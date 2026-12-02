@@ -80,7 +80,7 @@ export const portfolioData: PortfolioData = {
     institute: "DigiTech FP",
     course: "2º Curso (Curso Académico 2025 - 2026)",
     location: "España (Disponible para trabajo presencial o remoto)",
-    email: "emersongeovannyescob@gmail.com",
+    email: "emerson_geovani@hotmail.com",
     github: "https://github.com/emerson19290/mi-portfolio-profesional",
     linkedin: "https://linkedin.com/in/emerson-rodriguez",
     fctAvailability: "Marzo - Junio 2026 (Horario de mañanas o jornada completa)",
